@@ -10,11 +10,20 @@ The project also enables natural language data search, retrieval, analysis, and 
 
 ### Terminal Usage
 
+> [!CAUTION]
+> **NEVER write Python scripts to files.** Execute all code directly via heredocs.
+> - ❌ **WRONG**: `write_to_file` with `.py` extension
+> - ❌ **WRONG**: Creating `scripts/*.py` files  
+> - ✅ **CORRECT**: `uv run python <<EOF ... EOF`
+
 **Python execution**: Use `uv run` for all Python commands. This ensures the virtual environment is activated automatically.
 
 ```bash
-# Run Python scripts
-uv run python script.py
+# Run multi-line code via heredoc (PREFERRED)
+uv run python <<EOF
+import nucleai
+print(nucleai.__version__)
+EOF
 
 # Run modules
 uv run python -m nucleai.cli
@@ -22,7 +31,7 @@ uv run python -m nucleai.cli
 # Run pytest
 uv run pytest
 
-# Run with arguments
+# Run with arguments (one-liners)
 uv run python -c "import nucleai; print(nucleai.__version__)"
 
 # Wrong: Don't use system Python or manual activation
@@ -67,7 +76,7 @@ EOF > output.txt  # Causes "NameError: name 'EOF' is not defined"
 - **Package manager**: `uv`
 - **Add dependencies**: `uv add <package>`
 - **Add dev dependencies**: `uv add --dev <package>`
-- **Sync and lock**: `uv sync`
+- **Environment**: Follow `~/.agents/AGENTS.md` "Development Environment"; use the existing repository-root `.venv` with `uv run --no-sync`, and report a missing environment.
 
 ### CLI Tools
 - **Framework**: Use `click` for all CLI tools
