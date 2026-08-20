@@ -76,7 +76,7 @@ EOF > output.txt  # Causes "NameError: name 'EOF' is not defined"
 - **Package manager**: `uv`
 - **Add dependencies**: `uv add <package>`
 - **Add dev dependencies**: `uv add --dev <package>`
-- **Environment**: Follow `~/.agents/AGENTS.md` "Development Environment"; use the existing repository-root `.venv` with `uv run --no-sync`, and report a missing environment.
+- **Environment**: Follow `~/.agents/AGENTS.md` "Development Environment"; work in the repository-root `.venv` with plain `uv run`, and bring a stale or absent environment up to date with `uv sync` rather than stopping.
 
 ### CLI Tools
 - **Framework**: Use `click` for all CLI tools
